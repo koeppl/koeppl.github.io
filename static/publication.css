@@ -1,0 +1,137 @@
+ol.publ-list .publist_tooltip {
+  position: relative;
+  display: inline-block;
+  border-bottom: 1px dotted black; /* If you want dots under the hoverable text */
+}
+ol.publ-list .publist_tooltip .publist_tooltiptext a {
+	color: pink;
+}
+
+/* publist_tooltip text */
+ol.publ-list .publist_tooltip .publist_tooltiptext {
+  visibility: hidden;
+  width: 40em;
+  background-color: black;
+  color: #fff;
+  text-align: left;
+  padding: 0.5em;
+  border-radius: 6px;
+  font-weight: 400;
+ 
+  /* Position the publist_tooltip text - see examples below! */
+  position: absolute;
+  z-index: 1;
+}
+
+/* Show the tooltip text when you mouse over the tooltip container */
+ol.publ-list .publist_tooltip:hover .publist_tooltiptext {
+  visibility: visible;
+}
+
+ol.publ-list > li.year {
+  font-size: small;
+  font-weight: 800;
+}
+
+ol.publ-list .title {
+  color: #666666;
+  font-weight: 700;
+}
+
+ol.publ-list {
+  list-style-type: none; /* Remove bullets */
+  padding: 0; /* Remove padding */
+  margin: 0; /* Remove margins */
+} 
+ol.publ-list > li {
+  display: table;
+  margin: 0ex 0em 1ex;
+  padding: 0px;
+}
+
+ol.publ-list div.box > img {
+	background: #606b70;
+	background-position-x: 0%;
+	background-position-y: 0%;
+	background-repeat: repeat;
+	background-attachment: scroll;
+	background-image: none;
+	background-size: auto;
+	background-origin: padding-box;
+	background-clip: border-box;
+}
+ol.publ-list div.box {
+  display: table-cell;
+}
+ol.publ-list > li.journal_article > div.box > img {
+	background: #c32b72;
+}
+ol.publ-list > li.conference_paper > div.box > img {
+	background: #196ca3;
+}
+
+ol.publ-list > li.poster > div.box > img {
+	background: #e4572e;
+}
+
+ol.publ-list > li.book > div.box > img,
+ol.publ-list > li.thesis > div.box > img {
+	background: #f8c91f;
+}
+ol.publ-list > li.report > div.box > img {
+	background: #606b70;
+}
+ol.publ-list > li.other > div.box > img {
+	background: #19a36c;
+}
+
+ol.publ-list .category-label {
+	font-size: 0.85em;
+	color: #606b70;
+}
+
+ol.publ-list cite {
+  display: table-cell;
+  font: inherit;
+  padding: 0px 2px;
+}
+
+.publication-abstract-dialog {
+  width: min(52rem, calc(100vw - 2rem));
+  max-width: none;
+  max-height: calc(100vh - 2rem);
+  border: 0;
+  border-radius: 0.5rem;
+  padding: 0;
+  color: #222;
+}
+
+.publication-abstract-dialog::backdrop {
+  background: rgb(0 0 0 / 55%);
+}
+
+.publication-abstract-dialog-inner {
+  padding: 1.25rem;
+}
+
+.publication-abstract-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.publication-abstract-dialog-header h2,
+.publication-abstract-dialog-header form {
+  margin: 0;
+}
+
+.publication-abstract-content {
+  max-height: 70vh;
+  overflow-y: auto;
+  white-space: pre-wrap;
+}
+
+/* ul.publ-list > li.informal > div.box > img { */
+/*     background: #606b70; */
+/* } */

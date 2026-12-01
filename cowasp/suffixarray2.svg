@@ -1,0 +1,351 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   version="1.1"
+   id="svg1680"
+   width="711.12085"
+   height="98.298119"
+   viewBox="0 0 711.12085 98.298118"
+   sodipodi:docname="suffixarray2.svg"
+   inkscape:version="1.2.2 (b0a8486541, 2022-12-01)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs1684">
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath1696">
+      <path
+         d="M 0,0 H 793.44567 V 595.44567 H 0 Z"
+         id="path1694" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath1704">
+      <path
+         d="M 0,0.028 H 793.417 V 595.445 H 0 Z"
+         clip-rule="evenodd"
+         id="path1702" />
+    </clipPath>
+  </defs>
+  <sodipodi:namedview
+     id="namedview1682"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="true"
+     inkscape:deskcolor="#d1d1d1"
+     showgrid="false"
+     inkscape:zoom="0.91011236"
+     inkscape:cx="286.22839"
+     inkscape:cy="74.166667"
+     inkscape:window-width="1920"
+     inkscape:window-height="1080"
+     inkscape:window-x="2200"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="g1700" />
+  <g
+     id="g1686"
+     inkscape:groupmode="layer"
+     inkscape:label="suffixarray-crop2"
+     transform="matrix(1.3333333,0,0,-1.3333333,5.988341,129.43139)">
+    <g
+       id="g1688"
+       transform="translate(-137,-292)">
+      <g
+         id="g1690">
+        <g
+           id="g1692"
+           clip-path="url(#clipPath1696)">
+          <g
+             id="g1698">
+            <g
+               id="g1700"
+               clip-path="url(#clipPath1704)"
+               transform="translate(-4.529792,23.056118)">
+              <g
+                 id="g1710">
+                <path
+                   d="m 436.762,336.245 v 0 c -1.275,0 -2.494,-0.34 -3.6,-0.964 -1.105,-0.623 -2.012,-1.53 -2.636,-2.636 -0.624,-1.106 -0.964,-2.324 -0.964,-3.6 v -28.8 0 c 0,-1.276 0.34,-2.494 0.964,-3.6 0.624,-1.106 1.531,-2.013 2.636,-2.636 1.106,-0.624 2.325,-0.964 3.6,-0.964 h 33.676 0.028 c 1.276,0 2.495,0.34 3.6,0.964 1.106,0.623 2.013,1.53 2.636,2.636 0.624,1.106 0.964,2.324 0.964,3.6 l -0.028,28.8 h 0.028 v 0 c 0,1.276 -0.34,2.494 -0.964,3.6 -0.623,1.106 -1.53,2.013 -2.636,2.636 -1.105,0.624 -2.324,0.964 -3.6,0.964 z"
+                   style="fill:none;stroke:#000000;stroke-width:1.50233;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+                   id="path1712" />
+              </g>
+              <g
+                 id="g1714">
+                <text
+                   xml:space="preserve"
+                   transform="matrix(1,0,0,-1,442.687,302.258)"
+                   style="font-variant:normal;font-weight:normal;font-size:36px;font-family:'DejaVu Sans Mono';-inkscape-font-specification:DejaVuSansMono;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+                   id="text1718"><tspan
+                     x="0"
+                     y="0"
+                     id="tspan1716">b</tspan></text>
+              </g>
+              <g
+                 id="g1720">
+                <path
+                   d="m 484.809,336.273 v 0 c -1.275,0 -2.494,-0.34 -3.6,-0.963 -1.105,-0.624 -2.012,-1.531 -2.636,-2.637 -0.623,-1.105 -0.964,-2.324 -0.964,-3.6 v -28.8 0 c 0,-1.275 0.341,-2.494 0.964,-3.6 0.624,-1.105 1.531,-2.012 2.636,-2.636 1.106,-0.623 2.325,-0.964 3.6,-0.964 h 33.563 v 0 c 1.275,0 2.494,0.341 3.6,0.964 1.105,0.624 2.012,1.531 2.636,2.636 0.623,1.106 0.964,2.325 0.964,3.6 v 28.8 0 0 c 0,1.276 -0.341,2.495 -0.964,3.6 -0.624,1.106 -1.531,2.013 -2.636,2.637 -1.106,0.623 -2.325,0.963 -3.6,0.963 z"
+                   style="fill:none;stroke:#000000;stroke-width:1.50233;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+                   id="path1722" />
+              </g>
+              <g
+                 id="g1724">
+                <text
+                   xml:space="preserve"
+                   transform="matrix(1,0,0,-1,490.706,302.258)"
+                   style="font-variant:normal;font-weight:normal;font-size:36px;font-family:'DejaVu Sans Mono';-inkscape-font-specification:DejaVuSansMono;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+                   id="text1728"><tspan
+                     x="0"
+                     y="0"
+                     id="tspan1726">a</tspan></text>
+              </g>
+              <g
+                 id="g1730">
+                <path
+                   d="m 388.772,336.217 h 0.028 c -1.276,0 -2.494,-0.341 -3.6,-0.964 -1.106,-0.624 -2.013,-1.531 -2.636,-2.636 -0.624,-1.106 -0.964,-2.325 -0.964,-3.6 v -28.772 0 c 0,-1.276 0.34,-2.494 0.964,-3.6 0.623,-1.106 1.53,-2.013 2.636,-2.636 1.106,-0.624 2.324,-0.964 3.6,-0.964 h 33.619 v 0 c 1.275,0 2.494,0.34 3.6,0.964 1.105,0.623 2.012,1.53 2.636,2.636 0.624,1.106 0.964,2.324 0.964,3.6 v 28.8 -0.028 0 c 0,1.275 -0.34,2.494 -0.964,3.6 -0.624,1.105 -1.531,2.012 -2.636,2.636 -1.106,0.623 -2.325,0.964 -3.6,0.964 z"
+                   style="fill:none;stroke:#000000;stroke-width:1.50233;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+                   id="path1732" />
+              </g>
+              <g
+                 id="g1734">
+                <text
+                   xml:space="preserve"
+                   transform="matrix(1,0,0,-1,394.809,302.258)"
+                   style="font-variant:normal;font-weight:normal;font-size:36px;font-family:'DejaVu Sans Mono';-inkscape-font-specification:DejaVuSansMono;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+                   id="text1738"><tspan
+                     x="0"
+                     y="0"
+                     id="tspan1736">b</tspan></text>
+              </g>
+              <g
+                 id="g1740">
+                <path
+                   d="m 532.743,336.217 h 0.029 c -1.276,0 -2.495,-0.341 -3.6,-0.964 -1.106,-0.624 -2.013,-1.531 -2.637,-2.636 -0.623,-1.106 -0.963,-2.325 -0.963,-3.6 v -28.772 0 c 0,-1.276 0.34,-2.494 0.963,-3.6 0.624,-1.106 1.531,-2.013 2.637,-2.636 1.105,-0.624 2.324,-0.964 3.6,-0.964 h 33.647 v 0 c 1.275,0 2.494,0.34 3.6,0.964 1.105,0.623 2.012,1.53 2.636,2.636 0.624,1.106 0.964,2.324 0.964,3.6 v 28.8 -0.028 0 c 0,1.275 -0.34,2.494 -0.964,3.6 -0.624,1.105 -1.531,2.012 -2.636,2.636 -1.106,0.623 -2.325,0.964 -3.6,0.964 z"
+                   style="fill:none;stroke:#000000;stroke-width:1.50233;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+                   id="path1742" />
+              </g>
+              <g
+                 id="g1744">
+                <text
+                   xml:space="preserve"
+                   transform="matrix(1,0,0,-1,538.696,302.258)"
+                   style="font-variant:normal;font-weight:normal;font-size:36px;font-family:'DejaVu Sans Mono';-inkscape-font-specification:DejaVuSansMono;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+                   id="text1748"><tspan
+                     x="0"
+                     y="0"
+                     id="tspan1746">b</tspan></text>
+              </g>
+              <g
+                 id="g1750">
+                <path
+                   d="m 580.734,336.217 h 0.028 c -1.275,0 -2.494,-0.341 -3.6,-0.964 -1.105,-0.624 -2.012,-1.531 -2.636,-2.636 -0.624,-1.106 -0.964,-2.325 -0.964,-3.6 v -28.772 0 c 0,-1.276 0.34,-2.494 0.964,-3.6 0.624,-1.106 1.531,-2.013 2.636,-2.636 1.106,-0.624 2.325,-0.964 3.6,-0.964 h 33.619 v 0 c 1.276,0 2.495,0.34 3.6,0.964 1.106,0.623 2.013,1.53 2.636,2.636 0.624,1.106 0.964,2.324 0.964,3.6 v 28.8 -0.028 0 c 0,1.275 -0.34,2.494 -0.964,3.6 -0.623,1.105 -1.53,2.012 -2.636,2.636 -1.105,0.623 -2.324,0.964 -3.6,0.964 z"
+                   style="fill:none;stroke:#000000;stroke-width:1.50233;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+                   id="path1752" />
+              </g>
+              <g
+                 id="g1754">
+                <text
+                   xml:space="preserve"
+                   transform="matrix(1,0,0,-1,586.687,302.258)"
+                   style="font-variant:normal;font-weight:normal;font-size:36px;font-family:'DejaVu Sans Mono';-inkscape-font-specification:DejaVuSansMono;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+                   id="text1758"><tspan
+                     x="0"
+                     y="0"
+                     id="tspan1756">b</tspan></text>
+              </g>
+              <g
+                 id="g1760">
+                <path
+                   d="m 244.772,336.273 v 0 c -1.276,0 -2.495,-0.34 -3.6,-0.963 -1.106,-0.624 -2.013,-1.531 -2.637,-2.637 -0.623,-1.105 -0.963,-2.324 -0.963,-3.6 v -28.8 0 c 0,-1.275 0.34,-2.494 0.963,-3.6 0.624,-1.105 1.531,-2.012 2.637,-2.636 1.105,-0.623 2.324,-0.964 3.6,-0.964 h 33.619 v 0 c 1.275,0 2.494,0.341 3.6,0.964 1.105,0.624 2.012,1.531 2.636,2.636 0.623,1.106 0.964,2.325 0.964,3.6 v 28.8 0 0 c 0,1.276 -0.341,2.495 -0.964,3.6 -0.624,1.106 -1.531,2.013 -2.636,2.637 -1.106,0.623 -2.325,0.963 -3.6,0.963 z"
+                   style="fill:none;stroke:#000000;stroke-width:1.50233;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+                   id="path1762" />
+              </g>
+              <g
+                 id="g1764">
+                <text
+                   xml:space="preserve"
+                   transform="matrix(1,0,0,-1,250.696,302.258)"
+                   style="font-variant:normal;font-weight:normal;font-size:36px;font-family:'DejaVu Sans Mono';-inkscape-font-specification:DejaVuSansMono;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+                   id="text1768"><tspan
+                     x="0"
+                     y="0"
+                     id="tspan1766">a</tspan></text>
+              </g>
+              <g
+                 id="g1770">
+                <path
+                   d="m 292.762,336.273 h 0.029 c -1.276,0 -2.523,-0.34 -3.6,-0.963 -1.106,-0.624 -2.013,-1.531 -2.637,-2.637 -0.623,-1.077 -0.963,-2.324 -0.963,-3.6 v -28.743 0 c 0,-1.276 0.34,-2.523 0.963,-3.6 0.624,-1.105 1.531,-2.013 2.637,-2.636 1.077,-0.624 2.324,-0.964 3.6,-0.964 h 33.647 v 0 c 1.275,0 2.523,0.34 3.6,0.964 1.105,0.623 2.012,1.531 2.636,2.636 0.624,1.077 0.964,2.324 0.964,3.6 v 28.772 -0.029 0 c 0,1.276 -0.34,2.523 -0.964,3.6 -0.624,1.106 -1.531,2.013 -2.636,2.637 -1.077,0.623 -2.325,0.963 -3.6,0.963 z"
+                   style="fill:none;stroke:#000000;stroke-width:1.50233;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+                   id="path1772" />
+              </g>
+              <g
+                 id="g1774">
+                <text
+                   xml:space="preserve"
+                   transform="matrix(1,0,0,-1,298.687,302.258)"
+                   style="font-variant:normal;font-weight:normal;font-size:36px;font-family:'DejaVu Sans Mono';-inkscape-font-specification:DejaVuSansMono;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+                   id="text1778"><tspan
+                     x="0"
+                     y="0"
+                     id="tspan1776">b</tspan></text>
+              </g>
+              <g
+                 id="g1780">
+                <path
+                   d="m 340.781,336.273 h 0.028 c -1.275,0 -2.522,-0.34 -3.6,-0.963 -1.105,-0.624 -2.012,-1.531 -2.636,-2.637 -0.623,-1.077 -0.964,-2.324 -0.964,-3.6 v -28.743 0 c 0,-1.276 0.341,-2.523 0.964,-3.6 0.624,-1.105 1.531,-2.013 2.636,-2.636 1.078,-0.624 2.325,-0.964 3.6,-0.964 h 33.648 v 0 c 1.275,0 2.523,0.34 3.6,0.964 1.105,0.623 2.012,1.531 2.636,2.636 0.624,1.077 0.964,2.324 0.964,3.6 v 28.772 -0.029 0 c 0,1.276 -0.34,2.523 -0.964,3.6 -0.624,1.106 -1.531,2.013 -2.636,2.637 -1.077,0.623 -2.325,0.963 -3.6,0.963 z"
+                   style="fill:none;stroke:#000000;stroke-width:1.50233;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+                   id="path1782" />
+              </g>
+              <g
+                 id="g1784">
+                <text
+                   xml:space="preserve"
+                   transform="matrix(1,0,0,-1,346.791,302.258)"
+                   style="font-variant:normal;font-weight:normal;font-size:36px;font-family:'DejaVu Sans Mono';-inkscape-font-specification:DejaVuSansMono;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+                   id="text1788"><tspan
+                     x="0"
+                     y="0"
+                     id="tspan1786">a</tspan></text>
+              </g>
+              <g
+                 id="g1790">
+                <path
+                   d="m 628.753,336.273 h 0.028 c -1.275,0 -2.523,-0.34 -3.6,-0.963 -1.105,-0.624 -2.012,-1.531 -2.636,-2.637 -0.624,-1.077 -0.964,-2.324 -0.964,-3.6 v -28.743 0 c 0,-1.276 0.34,-2.523 0.964,-3.6 0.624,-1.105 1.531,-2.013 2.636,-2.636 1.077,-0.624 2.325,-0.964 3.6,-0.964 h 33.647 v 0 c 1.276,0 2.523,0.34 3.6,0.964 1.106,0.623 2.013,1.531 2.637,2.636 0.623,1.077 0.963,2.324 0.963,3.6 v 28.772 -0.029 0 c 0,1.276 -0.34,2.523 -0.963,3.6 -0.624,1.106 -1.531,2.013 -2.637,2.637 -1.077,0.623 -2.324,0.963 -3.6,0.963 z"
+                   style="fill:none;stroke:#000000;stroke-width:1.50233;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+                   id="path1792" />
+              </g>
+              <g
+                 id="g1794">
+                <text
+                   xml:space="preserve"
+                   transform="matrix(1,0,0,-1,634.706,302.258)"
+                   style="font-variant:normal;font-weight:normal;font-size:36px;font-family:'DejaVu Sans Mono';-inkscape-font-specification:DejaVuSansMono;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+                   id="text1798"><tspan
+                     x="0"
+                     y="0"
+                     id="tspan1796">a</tspan></text>
+              </g>
+              <g
+                 id="g1800">
+                <text
+                   xml:space="preserve"
+                   transform="matrix(1,0,0,-1,136.687,301.152)"
+                   style="font-variant:normal;font-weight:normal;font-size:39.997px;font-family:'Open Sans';-inkscape-font-specification:OpenSans;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+                   id="text1804"><tspan
+                     x="0 21.99835 42.836788 65.635078"
+                     y="0"
+                     sodipodi:role="line"
+                     id="tspan1802">T = </tspan></text>
+              </g>
+              <g
+                 id="g1806">
+                <text
+                   xml:space="preserve"
+                   transform="matrix(1,0,0,-1,446.797,348.547)"
+                   style="font-variant:normal;font-weight:normal;font-size:24.009px;font-family:'Open Sans';-inkscape-font-specification:OpenSans;writing-mode:lr-tb;fill:#f9a825;fill-opacity:1;fill-rule:nonzero;stroke:none"
+                   id="text1810"><tspan
+                     x="0"
+                     y="0"
+                     id="tspan1808">5</tspan></text>
+              </g>
+              <g
+                 id="g1812">
+                <text
+                   xml:space="preserve"
+                   transform="matrix(1,0,0,-1,494.702,348.547)"
+                   style="font-variant:normal;font-weight:normal;font-size:24.009px;font-family:'Open Sans';-inkscape-font-specification:OpenSans;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+                   id="text1816"><tspan
+                     x="0"
+                     y="0"
+                     id="tspan1814">6</tspan></text>
+              </g>
+              <g
+                 id="g1818">
+                <text
+                   xml:space="preserve"
+                   transform="matrix(1,0,0,-1,398.693,348.547)"
+                   style="font-variant:normal;font-weight:normal;font-size:24.009px;font-family:'Open Sans';-inkscape-font-specification:OpenSans;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+                   id="text1822"><tspan
+                     x="0"
+                     y="0"
+                     id="tspan1820">4</tspan></text>
+              </g>
+              <g
+                 id="g1824">
+                <text
+                   xml:space="preserve"
+                   transform="matrix(1,0,0,-1,542.693,348.547)"
+                   style="font-variant:normal;font-weight:normal;font-size:24.009px;font-family:'Open Sans';-inkscape-font-specification:OpenSans;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+                   id="text1828"><tspan
+                     x="0"
+                     y="0"
+                     id="tspan1826">7</tspan></text>
+              </g>
+              <g
+                 id="g1830">
+                <text
+                   xml:space="preserve"
+                   transform="matrix(1,0,0,-1,590.712,348.547)"
+                   style="font-variant:normal;font-weight:normal;font-size:24.009px;font-family:'Open Sans';-inkscape-font-specification:OpenSans;writing-mode:lr-tb;fill:#f9a825;fill-opacity:1;fill-rule:nonzero;stroke:none"
+                   id="text1834"><tspan
+                     x="0"
+                     y="0"
+                     id="tspan1832">8</tspan></text>
+              </g>
+              <g
+                 id="g1836">
+                <text
+                   xml:space="preserve"
+                   transform="matrix(1,0,0,-1,254.693,348.547)"
+                   style="font-variant:normal;font-weight:normal;font-size:24.009px;font-family:'Open Sans';-inkscape-font-specification:OpenSans;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+                   id="text1840"><tspan
+                     x="0"
+                     y="0"
+                     id="tspan1838">1</tspan></text>
+              </g>
+              <g
+                 id="g1842">
+                <text
+                   xml:space="preserve"
+                   transform="matrix(1,0,0,-1,302.797,348.632)"
+                   style="font-variant:normal;font-weight:normal;font-size:24.009px;font-family:'Open Sans';-inkscape-font-specification:OpenSans;writing-mode:lr-tb;fill:#f9a825;fill-opacity:1;fill-rule:nonzero;stroke:none"
+                   id="text1846"><tspan
+                     x="0"
+                     y="0"
+                     id="tspan1844">2</tspan></text>
+              </g>
+              <g
+                 id="g1848">
+                <text
+                   xml:space="preserve"
+                   transform="matrix(1,0,0,-1,350.787,348.632)"
+                   style="font-variant:normal;font-weight:normal;font-size:24.009px;font-family:'Open Sans';-inkscape-font-specification:OpenSans;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+                   id="text1852"><tspan
+                     x="0"
+                     y="0"
+                     id="tspan1850">3</tspan></text>
+              </g>
+              <g
+                 id="g1854">
+                <text
+                   xml:space="preserve"
+                   transform="matrix(1,0,0,-1,638.787,348.632)"
+                   style="font-variant:normal;font-weight:normal;font-size:24.009px;font-family:'Open Sans';-inkscape-font-specification:OpenSans;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+                   id="text1858"><tspan
+                     x="0"
+                     y="0"
+                     id="tspan1856">9</tspan></text>
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

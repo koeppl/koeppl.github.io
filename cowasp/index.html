@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="en" xml:lang="en">
+	<head>
+		<title>Combinatorics on Words &amp; Algorithms for String Processing (CoWASP)</title>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<link href="../static/solarized-light.css" rel="stylesheet"/>
+		<style>
+.itemheading {
+	font-size: large;
+	color: #268bd2;
+}
+.languagebutton {
+  padding: 20px 40px;
+}
+figcaption {
+	width: 80%;
+	margin: auto;
+}
+.paragraph {
+	text-align: justify;
+}
+.column { /* thx to https://www.w3schools.com/howto/howto_css_two_columns.asp */
+  float: left;
+  width: 50%;
+}
+.row:after { /* Clear floats after the columns */
+  content: "";
+  display: table;
+  clear: both;
+}
+		</style>
+		<script>
+			function detect_language() {
+							var userLang = (navigator.language || navigator.userLanguage).toLowerCase(); 
+							if(userLang == 'en' || userLang.startsWith('en-')) { return 0; }
+							if(userLang == 'ja' || userLang.startsWith('ja-')) { return 1; }
+							if(userLang == 'de' || userLang.startsWith('de-')) { return 2; }
+							return 0;
+						}
+			function change_language(lang) {
+							// 0 : en, 1 = ja, 2 = de
+							var spans = document.getElementsByTagName('span');
+							for(var i = 0; i < spans.length; ++i) {
+											var span = spans[i];
+											if(span.getAttribute('lang') == 'en' && lang != 0 ) {
+															span.style.display = "none";
+														} 
+											else if(span.getAttribute('lang') == 'ja' && lang != 1 ) {
+															span.style.display = "none";
+														} 
+											else if(span.getAttribute('lang') == 'de' && lang != 2 ) {
+															span.style.display = "none";
+														} 
+											else {
+															span.style.display = "block";
+														}
+
+										}
+						} 
+		</script>
+	</head>
+	<body onload="change_language(detect_language())">
+
+		<h1>
+			<span lang="ja">
+				文字列の組み合わせ論とその処理
+			</span>
+			<span lang="en">
+				Combinatorics on Words &amp; Algorithms for String Processing (CoWASP)
+			</span>
+			<span lang="de">
+				Algorithmen zur Zeichenkettenverarbeitung und Kombinatorik auf Wörtern 
+			</span>
+		</h1>
+		<!-- (CoWASP [カウーワスプ])</h2> -->
+		<button class="languagebutton" onclick="change_language(0)">🇬🇧 English</button>
+		<button class="languagebutton" onclick="change_language(1)">🇯🇵 日本語</button>
+		<button class="languagebutton" onclick="change_language(2)">🇩🇪 Deutsch</button>
+
+		<div class="row">
+			<div class="column" style="width: 20%; margin: 1em">
+				<img src="koeppl.jpg" width="100%" alt="Dominik Köppl"/>
+			</div>
+			<div class="column" style="width: 70%;">
+				<ul>
+					<li>
+						<span lang="ja">
+							特任准教授 クップル・ドミニク
+						</span>
+						<span lang="en">
+							Specially Appointed Associate Professor Dominik Köppl
+						</span>
+						<span lang="de">
+							A.o. Prof. Dominik Köppl
+						</span>
+					</li>
+<li>
+	<span lang="en">Bachelor Students</span>
+	<span lang="de">Bachelor-Studierende</span>
+	<span lang="ja">学部生</span>
+<ul>
+	<li><span lang="ja">徳保 勇生</span><span lang="en">Yuuki Tokuho</span><span lang="de">Yuuki Tokuho</span></li>
+	<li><span lang="ja">三神 摩周</span><span lang="en">Mashyu Mikami</span><span lang="de">Mashyu Mikami</span></li>
+</ul></li>
+<li>
+	<span lang="en">Bachelor Alumni</span>
+	<span lang="de">Bachelor-Absolventen</span>
+	<span lang="ja">卒業者</span>
+<ul>
+	<li><span lang="ja">ジョン ヒョダム</span><span lang="en">Hyodam Jeon</span><span lang="de">Hyodam Jeon</span></li>
+	<li>Linus Götz</li>
+	<li>Eric Osterkamp</li>
+</ul></li>
+
+
+
+					<!-- <object data="../supervision.html">  -->
+					<!-- <li> -->
+					<!-- 	<a href="../supervision.html"> -->
+					<!-- 	<span lang="en">Students</span> -->
+					<!-- 	<span lang="de">Studierende</span> -->
+					<!-- 	<span lang="ja">学生</span> -->
+					<!-- 	</a> -->
+					<!-- </li> -->
+					<!-- </object> -->
+					
+					<!-- <li> -->
+					<!-- 	<span lang="en">Bachelor Students</span> -->
+					<!-- 	<span lang="de">Bachelor-Studierende</span> -->
+					<!-- 	<span lang="ja">学部生</span> -->
+					<!-- 	<ul> -->
+					<!-- 	<li>ジョン ヒョダム</li> -->
+					<!-- 	<li>遠藤 愛永</li> -->
+					<!-- 	</ul> -->
+					<!-- </li> -->
+					<!-- <li> -->
+					<!-- 	<span lang="en">Bachelor Alumni</span> -->
+					<!-- 	<span lang="de">Bachelor-Absolventen</span> -->
+					<!-- 	<span lang="ja">卒業者</span> -->
+					<!-- 	<ul> -->
+					<!-- 	<li>Eric Michael Osterkamp (University of Münster, 2023)</li> -->
+					<!-- 	</ul> -->
+					<!-- </li> -->
+					<li>
+						<span lang="ja"><a href="https://dkppl.de/index.html#Publication">出版目録</a></span>
+						<span lang="en"><a href="https://dkppl.de/index.html#Publication">Publications</a></span>
+						<span lang="de"><a href="https://dkppl.de/index.html#Publication">Publikationen</a></span>
+					</li>
+				</ul>
+
+<div class="paragraph">
+		<span lang="ja">
+			私達の日常生活において発生する様々な大規模データを、処理または解析するための研究を行っています。
+			取り扱うデータサイズが膨大であるため、生データ(raw data)を完全にメモリーに移すことが困難であり、
+			物理的媒体からデータ処理を行うと、かなり時間を費やすことになります。
+			そのため、膨大なデータ処理を、最小限のメモリー容量で可能な限り早く行うことを目的としています。
+		</span>
+		<span lang="en">
+			How to manage and analyze huge datasets emerging in our daily life, a phenomena called <em>big data</em>, is the central issue we solve in our working group.
+			We here treat datasets, which are too large to store in RAM in their plain form (raw data). 
+			A naive way for analyzing or scanning datasets is to read them one by one from a large data storage, which however might take unreasonable long time.
+			Instead, we study ways to manage massive datasets within trade-offs between the least amount of working space and the fastest way possible.
+		</span>
+		<span lang="de">
+			Gegenwärtige Problemstellungen erfordern in vielen Bereichen das Abspeichern und Verarbeiten von riesigen Datenmengen.
+			Die dazu notwendigen Verarbeitungsverfahren müssen diese Datenmengen nicht nur schnell verarbeiten können. 
+			Sie müssen auch dementsprechend Speicher-sparsam arbeiten, um ein Auslagern auf erheblich langsamere Speichermedien während der Verarbeitung zu verhindern.
+			Dafür wollen wir Mittel studieren, die einen Kompromiss zwischen dem geringstem Arbeitsplatzbedarf und der schnellst-möglichen Verarbeitung bieten.
+		</span>
+</div>
+
+			</div>
+		</div>
+
+
+
+<div class="paragraph">
+		<span lang="ja">
+			この研究室では、
+			時間と領域計算量を効果的に扱うアルゴリズムとデータ構造を提案し、
+			実際に大規模データで実験を行います。
+		</span>
+		<span lang="en">
+			In this working group, we devise algorithms and data structure that are both memory-friendly and time-efficient.
+			We bridge the gap between theory and practice: Our research does not stop with the theoretical analysis, but includes practical evaluation on large real-world datasets.
+		</span>
+		<span lang="de">
+			Wir beschäftigen uns deswegen mit Algorithmen und Datenstrukturen, die sowohl Zeit- als auch Speicher-effizient arbeiten,
+			und im Idealfall praktische Anwendung zur Verarbeitung riesiger Datenmengen finden.
+		</span>
+</div>
+
+
+		<h2>
+			<span lang="ja">
+				研究内容
+			</span>
+			<span lang="en">
+				Research Topics
+			</span>
+			<span lang="de">
+				Forschungsthemen
+			</span>
+		</h2>
+		<span lang="ja">
+			以下のような研究課題に取り組んでいる。
+		</span>
+		<span lang="en">
+			Our research interests include but are not limited to the following topics.
+		</span>
+		<span lang="de">
+			Folgende Themen sind Schwerpunkte unseres Forschungsvorhabens.
+		</span>
+
+		<h3>
+			<span lang="ja">
+				文字列の特徴の発見
+			</span>
+			<span lang="en">
+				Discovering regularities in strings
+			</span>
+			<span lang="de">
+				Finden von Regularitäten in Texten
+			</span>
+		</h3>
+<div class="paragraph">
+		<span lang="ja">
+			遺伝子データなどで類似についての問題は重要である。
+			例えば、回文、平方、離れた反復などの特徴的な性質は重要な役割を持つ。
+			大規模のデータであるが、特徴的な性質を省メモリーでより早く発見したい。
+		</span>
+		<span lang="en">
+			An important topic in bioinformatics is to measure the similarity of genetic sequences.
+			Such similarities can be found by examining regularities such as squares, palindromes, or
+			gapped repeats.
+			Even for large datasets, the task of finding such regularities should be performant to be of use in important biological examinations.
+		</span>
+		<span lang="de">
+			Vor allem bei biologischen Daten wie DNA Sequenzen sind Fragestellungen nach der Ähnlichkeit wichtig. Hier spielen verschiedene Charakteristika wie Palindrome, Wiederholungen, etc. eine große Rolle. 
+			Oft ist wichtig, dass diese Charakteristika - trotz großer Datenmengen - mit wenig Platz schnell berechnet werden müssen.
+		</span>
+</div>
+
+
+		<figure>
+			<img src="squares.png" width="20%" alt="palindromes and squares of aababbabba"/>
+			<figcaption>
+				<span lang="ja">
+					文字列 <samp>aababbabba</samp>の回文（上）と平方（下）。 
+				</span>
+				<span lang="en">
+					All palindromes (above) and squares (below) of the string <samp>aababbabba</samp>.
+				</span>
+				<span lang="de">
+					Alle Palindrome (oben) und Quadrate (unten) der Zeichenkette <samp>aababbabba</samp>.
+				</span>
+			</figcaption>
+		</figure>
+
+
+		<h3>
+			<span lang="ja">
+				テキスト索引
+			</span>
+			<span lang="en">
+				Text Indexes
+			</span>
+			<span lang="de">
+				Text-Indexierung
+			</span>
+		</h3>
+
+<div class="paragraph">
+		<span lang="ja">
+			様々の分野でデータのパターン照合を行いたいが、
+			膨大なデータを線形的な走査でパターン照合する場合、時間を費やすこととなる。
+			それに対して、テキスト索引を利用することで、
+			データ量に依存せずにパータンの長さに対して線形的な時間で、
+			パターンの出現の個数を導くことができる。
+		</span>
+		<span lang="en">
+			Various fields conduct pattern matching on texts.
+			However, pattern matching algorithms that involve a linear scan on the text to search
+			do not scale well with massive text sizes.
+			Instead, we want an index upon the text whose query time for a pattern 
+			linearly depends on the pattern length, not on the text length.
+			Common queries like finding the number of all occurrences of a pattern in a given text can be answered in such a time complexity.
+		</span>
+		<span lang="de">
+			In vielen Bereichen wie beispielsweise der Analyse von genetischen Erkrankungen ist es wichtig, Suchmuster in großen Datensätzen zu finden.
+			Hierbei sind die Datensätze oft so groß, dass eine lineare Suche nach dem Muster in den Datensätzen zeitlich nicht realisierbar ist.
+			Stattdessen möchten wir einen Index auf dem Text bauen, dessen Anfragezeit für eine Mustersuche
+			linear zur Suchmusterlänge, also nicht zur Textlänge, skaliert.
+			Eine häufige Anfrage ist die Berechnung der Anzahl an Vorkommen eines Musters im Text, die wir in jener asymptotischen Zeit berechnen können.
+		</span>
+</div>
+
+
+		<figure>
+			<img width="40%" style="float:left; margin: 10px;" src="suffixarray2.svg" alt="text ababbabba"/>
+
+			<img width="40%" src="suffixarray1.svg" alt="sorted suffixes of ababbabba"/>
+			<figcaption style="float:none">
+				<span lang="ja">
+					文字列 <samp>T = ababbabba</samp> 上で <samp>ba</samp> とのパターンの照合。
+					左側で、一致する部分文字列の開始位置が黄色でマークされている。
+					右側には、すべての <samp>T</samp> の接尾辞が辞書式順序でソートされ、
+					各接尾辞の前に置いた番号は接尾辞の開始位置を示す。
+					同じ文字で始まる接尾辞は隣になるので、
+					二分探索で <samp>ba</samp> から始まる接尾辞を確定できる。
+					帰納的に続け、<samp>ba</samp> と <samp>bb</samp> から始まる接尾辞が綺麗に分かれることにより、
+					<samp>T</samp> の中に <samp>ba</samp> の出現の個数を２つの二分探索で発見できる。
+				</span>
+				<span lang="en">
+					Searching for the pattern <samp>ba</samp> in the text <samp>T = ababbabba</samp>.
+					On the left is the text <samp>T</samp>, whose positions are colored in yellow if they are starting positions of occurrences of the pattern.
+					On the right are all suffixes of <samp>T</samp> sorted in lexicographic order.
+					We have written the starting position of each suffix before it in yellow.
+					Observing that all suffixes with the same starting character are grouped together, we can conduct a binary search to find all occurrences of the letter <samp>b</samp>.
+					By a recursive argument, all suffixes starting with <samp>ba</samp> and <samp>bb</samp> exhibit the same kind of grouping; 
+					hence we can continue with a binary search to find all suffixes starting with <samp>ba</samp>.
+					In total, we have found the number of all occurrences of our pattern with two binary searches.
+				</span>
+				<span lang="de">
+					Suche des Musters <samp>ba</samp> im Text <samp>T = ababbabba</samp>.
+					Links zu sehen ist der Text <samp>T</samp>, dessen Positionen gelb markiert sind, wenn sie Startpositionen eines Vorkommens unseres Suchmusters sind.
+					Rechts sind alle Suffixe von <samp>T</samp> in lexikographischer Reihenfolge aufgelistet.
+					Die Startpositionen der Suffixe sind direkt vor den Suffixen zu sehen.
+					Dadurch dass alle Suffixe nach dem gleichen Anfangsbuchstaben gruppiert sind können wir mit einer binären Suche alle Vorkommen des Buchstabens <samp>b</samp> in <samp>T</samp> feststellen.
+					Mit einem rekursiven Argument erkennen wir, dass auch die Suffixe, die mit <samp>ba</samp> bzw. <samp>bb</samp> starten, gruppiert sind.
+					Dementsprechend können wir unsere binäre Suche fortsetzen um alle Suffixe zu finden, die mit <samp>ba</samp> starten.
+					Damit haben wir die Anzahl aller Vorkommen unseres Suchmusters im Text berechnet, wofür wir zwei binäre Suchen verwendet haben.
+				</span>
+			</figcaption>
+		</figure>
+
+		<h3>
+			<span lang="ja">
+				データ圧縮
+			</span>
+			<span lang="en">
+				Data Compression
+			</span>
+			<span lang="de">
+				Datenkompression
+			</span>
+		</h3>
+
+<div class="paragraph">
+		<span lang="ja">
+			zip や rar といった一般的な圧縮アプリは、発見的方法でデータの冗長を圧縮する。
+			既に様々な圧縮の方法が定義されているが、いくつかの問題はまだ未解決である。
+			特に最適な圧縮率のみならず、
+			圧縮されたデータを復元せずにデータ処理に活用することを課題とする。
+		</span>
+		<span lang="en">
+			Popular compression programs such as zip or rar compress data by detecting redundancy.
+			Although there have already been many compression techniques devised, 
+			there is still space left for improvements.
+			In particular, we do not only focus on the compression ratio or compression/decompression time, but also 
+			on how we can analyze and manage compressed data without decompressing it.
+		</span>
+		<span lang="de">
+			Populäre Datenkompressionsprogramme wie zip, 7zip oder rar verwenden Heuristiken, um bestimmte Redundanzen zu komprimieren.
+			Trotz des rigorosen Einsatzes von Datenkompressoren sind viele Problemstellungen noch unklar.
+			Dabei geht es nicht nur um die beste Kompressionsgüte, sondern auch darum, wie man obige Fragestellungen auf komprimierten Daten beantworten kann.
+		</span>
+</div>
+
+		<figure>
+			<img src="lzmw.svg" alt="LZMW of ababbababbab"/>
+			<figcaption>
+				<span lang="ja">
+					文字列 <samp>T = ababbababbab</samp> の LZMW 分解。分解を <samp>ab234</samp> との符号化で簡潔に表現しても、復元できる。
+				</span>
+				<span lang="en">
+					LZMW factorization of the text <samp>T = ababbababbab</samp>.
+					We can encode this factorization as <samp>ab234</samp> compactly. 
+					This encoding still allows us to decode the original text.
+				</span>
+				<span lang="de">
+					Die LZMW Faktorisierung des Textes <samp>T = ababbababbab</samp>.
+					Wir können die Faktorisierung mit <samp>ab234</samp> kompakt kodieren.
+					Diese Kodierung erlaubt es uns, den ursprünglichen Text wiederherzustellen.
+				</span>
+			</figcaption>
+		</figure>
+
+		<h3>
+			<span lang="ja">
+				文字列の組み合わせ論
+			</span>
+			<span lang="en">
+				Combinatorics on Words
+			</span>
+			<span lang="de">
+				Kombinatorik auf Wörter
+			</span>
+		</h3>
+
+<div class="paragraph">
+		<span lang="ja">
+			回文といった様々なテキストの特徴は、数学的に定められている。
+			例えば、長さ n を持つ文字列は、多くとも n の異なる回文を持つ。
+			（ここで長さ１以上が持つ部分文字列のみ考えている。）
+			回文のような特徴的な部分文字列の上界・下界をより詳しく分析することで、
+			上記のアルゴリズムについて計算量の可能な範囲を特定できる。
+		</span>
+		<span lang="en">
+			Regularities such as palindromic substrings obey certain mathematical laws with respect to their occurrences.
+			For instance, a string of length n has at most n different palindromic substrings.
+			(We only count here substrings of lengths at least one.)
+			The more we understand lower and upper bounds on the numbers of such regularities,
+			the better we can analyze the time and space complexities of algorithms and data structures that leverage them.
+		</span>
+		<span lang="de">
+			Das Aufkommen bestimmter Charakteristiken in Zeichenketten unterliegt gewissen mathematischen Regeln.
+			Zum Beispiel hat eine Zeichenkette der Länge n höchstens n verschiedene Palindrome als Teilzeichenketten.
+			(Wir zählen hier nur Teilzeichenketten mit Längen von mindestens eins.)
+			Das Finden von oberen und untere Schranken von anderen Charakteristiken hilft bei der algorithmischen Beantwortung von Problemen aus der obig-erwähnten Textanalyse.
+		</span>
+</div>
+
+
+		<figure>
+			<img width="30%" src="tennessee.png" alt="palindromes of Tennessee"/>
+			<figcaption>
+				<span lang="ja">
+					<samp>Tennessee</samp> との文字列の回文。
+					<samp>Tennessee</samp> という米国の町は異なる回文の上界を満たす。
+					<samp>Tennessee</samp> の異なる回文 
+					<samp>{ T, e, n, s, nn, ss, ee, enne, esse }</samp>
+					の個数 9 である。
+				</span>
+				<span lang="en">
+					All palindromes of the word <samp>Tennessee</samp>.
+					This word reaches the upper bound on the number of different palindromic substrings, which are
+					<samp>{ T, e, n, s, nn, ss, ee, enne, esse }</samp>.
+				</span>
+				<span lang="de">
+					Alle Palindrome des Wortes <samp>Tennessee</samp>.
+					Dieses Wort erlangt die obere Schranke an allen unterschiedlichen Palindrom-Teilzeichenfolgen, 
+					welche <samp>{ T, e, n, s, nn, ss, ee, enne, esse }</samp> sind.
+				</span>
+			</figcaption>
+		</figure>
+
+
+		<h2>
+			<span lang="ja">
+				主な技術
+			</span>
+			<span lang="en">
+				Important Techniques
+			</span>
+			<span lang="de">
+				Wichtige Techniken
+			</span>
+		</h2>
+
+		<ul>
+			<li>
+				<span class="itemheading">
+					Kernelization
+				</span>
+
+				<span lang="ja">
+					データの抽象化を活用し、
+					課題に対して重要なデータ部分のみ格納する。
+				</span>
+				<span lang="en">
+					By extracting only the necessary information for specific queries from the data via abstraction,
+					we can lower the input space.
+				</span>
+				<span lang="de">
+					Indem wir für bestimmte Anfragen nur die Information filtern, die für die Beantwortung wichtig ist,
+					können wir die notwendige Eingabegröße verringern.
+				</span>
+				</li>
+				<li>
+					<span class="itemheading">
+						<span lang="ja">
+							冗長の発見
+						</span>
+						<span lang="en">
+							Detecting Redundancies
+						</span>
+						<span lang="de">
+							Auffinden von Redundanz
+						</span>
+					</span>
+
+					<span lang="ja">
+						発見した冗長を参照で可逆圧縮し、
+						データ上の走査の計算で冗長について演算の結果を再利用する
+					</span>
+					<span lang="en">
+						We exchange redundant information by references, and
+						reuse computational results for equivalent (redundant) sub-problems.
+					</span>
+					<span lang="de">
+						Wir ersetzen redundante Information durch Referenzen, und 
+						verwenden Ergebnisse bereits berechneter Teilprobleme bei Äquivalenz (Redundanz) wieder.
+					</span>
+				</li>
+				<li>
+					<span class="itemheading">
+						<span lang="ja">
+							演算モデルの利用
+						</span>
+						<span lang="en">
+							Leveraging the Model of Computation
+						</span>
+						<span lang="de">
+							Ausnutzen des Rechenmodells
+						</span>
+					</span>
+
+					<span lang="ja">
+						これまでの一般的なアルゴリズムでは、
+						新たな演算モデル（コンピュータ・アーキテクチャ）を利用していない。
+						しかし、
+						並列的に長いビット列を早く処理することができるこのモデルを活用して、
+						アルゴリズムを改善する。
+					</span>
+					<span lang="en">
+						Classic algorithms are often unaware of new techniques of modern architectures
+						that can make use of fast bit-parallel computation on board words.
+						We want to study how and to what extent we can augment these algorithms 
+						with modern architecture techniques.
+					</span>
+					<span lang="de">
+						Klassische Algorithmen sind für gewöhnlich nicht für moderne Hardware-Architekturen entworfen worden,
+						die schnelle Bit-parallele Verarbeitungen von langen Bit-Sequenzen ermöglichen.
+						Wir wollen untersuchen, inwiefern wir jene Algorithmen auf 
+						moderne Hardware übertragen und somit beschleunigen können.
+					</span>
+				</li>
+		</ul>
+
+		<h2>
+			<span lang="ja">応用分野の繋がり</span>
+			<span lang="en">Fields of Application of our Research</span>
+			<span lang="de">Anwendungsgebiete unserer Forschung</span>
+		</h2>
+		<span lang="ja">
+			この研究は基礎研究なので、様々な分野に応用することができます。
+		</span>
+		<span lang="en">
+			As our research is part of foundations of computer science, 
+			it naturally has many fields of applications, some of them we highlight below.
+		</span>
+		<span lang="de">
+			Als Teil der Grundlagenforschung in der Informatik
+			findet unser Forschungsvorhaben Anwendung in einer Vielzahl an Gebieten. 
+			Einige davon heben wir im Folgenden hervor.
+		</span>
+
+		<h3>
+			<span lang="ja">バイオインフォマティクス</span>
+			<span lang="en">Bioinformatics</span>
+			<span lang="de">Bio-Informatik</span>
+		</h3>
+		<ul>
+			<li>
+				<span class="itemheading">
+					<span lang="ja">遺伝子解析によって病気を発見する。</span>
+					<span lang="en">Detecting genetic-based diseases.</span>
+					<span lang="de">Finden von genetischen Krankheiten.</span>
+				</span>
+
+			</li>
+			<li> 
+				<span class="itemheading">
+					<span lang="ja">遺伝子の類似性から読み取れる特徴を発見する。</span>
+					<span lang="en">Comparing genetic data for similarity.</span>
+					<span lang="de">Vergleichen von genetischen Daten.</span>
+				</span>
+				<span lang="ja">
+					COVID-19 の遺伝子データをもとに索引を構築し、
+					未決定のウィルスの遺伝子が COVID-19 に所属するかどうかを類似の計算で判別する。
+				</span>
+				<span lang="en">
+					By indexing all known variations of the COVID-19 viruses,
+					determining whether a yet-unknown virus is a COVID-19 variant
+					can be done by querying the index.
+				</span>
+				<span lang="de">
+					Der Abgleich einer unbekannten DNA Sequenz mit einer Datenbank aus allen bisher bekannten COVID-19 Variationen kann dazu genutzt werden, um zu bestimmen, 
+					ob die Sequenz eines noch unbestimmten Virus mit hoher Wahrscheinlichkeit von einer neuen COVID-19 Variante stammt.
+				</span>
+			</li>
+		</ul>
+
+		<h3>
+			<span lang="ja">人工知能</span>
+			<span lang="en">Artificial Intelligence</span>
+			<span lang="de">Künstliche Intelligenz</span>
+		</h3>
+		<ul>
+			<li>
+				<span class="itemheading">
+					<span lang="ja">
+						前処理による圧縮でデータ量を削減する。
+					</span>
+					<span lang="en">
+						Reducing data size by compression as a pre-computation step.
+					</span>
+					<span lang="de">
+						Verringerung der Eingabemenge durch Datenkompression als Vorverarbeitungsschritt.
+					</span>
+				</span>
+				<span lang="ja">
+					ディープラーニングといった機械学習手法に必要なモデルデータは膨大であるため、
+					メモリーにとってかなりの負担がかかる。
+					そのため、データ圧縮を利用し、
+					圧縮されたデータをそのままで機械学習において扱えるようにする。
+				</span>
+				<span lang="en">
+					Large model data, necessary for machine learning techniques such as deep learning,
+					put a significant burden on the required memory.
+					As a remedy, we can compress the data, and let machine learning techniques work on the compressed data without decompressing it first.
+				</span>
+				<span lang="de">
+					Große Datenmodelle, die zum Zweck von Techniken im maschinellen Lernen wie <i>deep learning</i> notwendig sind,
+					haben einen hohen Anspruch an Speicherbedarf.
+					Um diesen Herr zu werden, können wir versuchen, Datenmodelle zu komprimieren
+					um die Techniken direkt auf die komprimierten Daten anwenden zu lassen, ohne diese im Nachhinein entpacken zu müssen.
+				</span>
+			</li>
+			<li> 
+				<span class="itemheading">
+					<span lang="ja">
+						機械学習の方法を斬新なアルゴリズムとデータ構造で効率化する。
+					</span>
+					<span lang="en">
+						Improving the efficiency of machine-learning techniques with novel algorithms.
+					</span>
+					<span lang="de">
+						Verbesserung der Effizienz von Techniken des maschinellen Lernens mit neuen Algorithmen.
+					</span>
+				</span>
+
+				<span lang="ja">
+					例えば、行列計算は特別な機械学習モデル（畳み込みニューラルネットワーク）における中心の演算である。
+					このような演算処理方法において、同じ行列入力が頻繁に用いられる。
+					この行列を前処理として索引し、索引で効果的に行列計算を行うことができる。
+					行列演算の計算量を改善することで、機械学習の効率化を図る。
+				</span>
+				<span lang="en">
+					Matrix operations are a core part of 
+					machine learning models such as convolutional neural networks.
+					In such models, the same matrix is used plenty of times for the same kind of operation.
+					We can accelerate these operations if we first build an index upon this matrix 
+					that supports efficient execution of the operation in question.
+					More efficient matrix operations make it possible to let learning tools handle larger datasets.
+				</span>
+				<span lang="de">
+					Matrix-Operationen sind ein Kernstück von neuronalen Netzwerken (<i>convolutional neural network</i>).
+					Solche Netzwerke verwenden oft die gleiche Matrix bei einer Vielzahl gleichartiger Operationen.
+					Wir können diese Operationen beschleunigen, indem wir zuerst einen Index auf die Matrix bauen,
+					der jene Operationen unterstützt.
+					Je effizienter wir diese Operationen unterstützen, desto größer ist der Spielraum bei der 
+					Datenmenge, die wir zum maschinellen Lernen handhaben können.
+				</span>
+			</li>
+		</ul>
+
+
+		<h3>
+			<span lang="ja">
+				IT通信
+			</span>
+			<span lang="en">
+				Information and Communication Technology
+			</span>
+			<span lang="de">
+				Informations- und Kommunikationstechnologie
+			</span>
+		</h3>
+		<span class="itemheading">
+			<span lang="ja">
+				データ圧縮でIT通信の容量を増やす。
+			</span>
+			<span lang="en">
+				Improving capacity of IT communication via compression.
+			</span>
+			<span lang="de">
+				Verbesserung der Kommunikationskapazität via Datenkompression.
+			</span>
+		</span>
+		<span lang="ja">
+			現在、容量を節約するためウェブページは、通信の直前にgzip という方法で圧縮されている。
+			しかし、望ましい圧縮方法として圧縮率だけでなく、
+			圧縮化（サーバの分担）と復元（クライエントの分担）の計算量にも考慮したい。
+		</span>
+		<span lang="en">
+			Web servers can compress data such as webpages transparently just before sending them to the client.
+			Shrinking the required amount of data to transfer has two advantages:
+			On the one hand, the client receives the webpages faster. 
+			On the other hand, the bandwidth of the server can be saved to serve more clients.
+			The current standard is to apply gzip compression.
+			Ideally, we do not want a compression method that only has good compression ratios, 
+			but also one that can be computed (the burden on the server-side) and decompressed (the burden on the client-side) well.
+		</span>
+		<span lang="de">
+			Die verlustfreie Kompression <i>on the fly</i> im Netz wird transparent auf vielen Kommunikationsebenen eingesetzt. 
+			Beispielsweise werden HTML-Seiten heutzutage nur noch im komprimierter Form (für Gewöhnlich gzip-komprimiert) von HTTP-Servern übertragen, um Datenvolumen zu sparen.
+		</span>
+
+		<h3>
+			<span lang="ja">
+				マスコミ・情報メディア
+			</span>
+			<span lang="en">
+				Mass media
+			</span>
+			<span lang="de">
+				Massenmedien
+			</span>
+		</h3>
+		<ul>
+			<li>
+				<span class="itemheading">
+					<span lang="ja">
+						データマイニングのため、SNS などのビッグデータを処理、分析、活用する。
+					</span>
+					<span lang="en">
+						Maintaining, analyzing, and using big data gathered in social network services for data mining.
+					</span>
+					<span lang="de">
+						Analyse und Aufbereitung von große Datenmengen aus sozialen Netzwerken für Zwecke aus dem <i>data mining</i> Bereich.
+					</span>
+				</span>
+			</li>
+			<li>
+				<span class="itemheading">
+					<span lang="ja">
+						バージョン管理システムのデータを索引する。
+					</span>
+					<span lang="en">
+						Indexing data from version control systems.
+					</span>
+					<span lang="de">
+						Indexieren der Daten aus Versionskontrollsystemen.
+					</span>
+				</span>
+				<span lang="ja">
+					ウイキペディア・GitHub のような
+					バージョン管理システムにおける
+					公共なデータのすべてのバーションを保存し、過去のバーションを復元できるような省メモリーデータ構造を考案する。
+				</span>
+			<span lang="en">
+				Publicly-available large version control system databases such as Wikipedia or GitHub 
+				store massive data.
+				Indexing such data so that retrieving a specific version is fast, is desirable but also hard if we want to keep the space usage low.
+			</span>
+			<span lang="de">
+				Öffentlich-zugängliche große Versionskontrollsysteme wie Wikipedia oder GitHub speichern riesige Datenmengen.
+				Beim Indexieren dieser Daten ist es nicht nur wichtig, eine bestimmte Version schnell wiederherstellen zu können, 
+				sondern auch dass wir den Speicherbedarf klein halten.
+			</span>
+			</li>
+		</ul>
+
+		<h3>
+			<span lang="ja">
+				アミューズメント
+			</span>
+			<span lang="en">
+				Amusement
+			</span>
+			<span lang="de">
+				Vergnügung
+			</span>
+		</h3>
+		<ul>
+			<li>
+				<span class="itemheading">
+					<span lang="ja">
+						パズルなどの難しさを決定する。
+					</span>
+					<span lang="en">
+						Determining the hardness of puzzle games.
+					</span>
+					<span lang="de">
+						Bestimmung der Schwierigkeit von Puzzle-Spielen.
+					</span>
+				</span>
+			</li>
+			<li>
+				<span class="itemheading">
+					<span lang="ja">
+						譜面における楽曲の類似または音楽的なパターン照合を行う。
+					</span>
+					<span lang="en">
+						Analyzing the similarity of musical compositions via pattern matching adapted to scores.
+					</span>
+					<span lang="de">
+						Vergleich von Notenschriften um Ähnlichkeiten von Kompositionen zu finden.
+					</span>
+					</span>
+			</li>
+		</ul>
+
+
+
+	</body>
+</html>
+<!-- -*- vim: set tabstop=2
+-->
